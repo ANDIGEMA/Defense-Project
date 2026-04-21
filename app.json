@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Waste Richies",
+    "slug": "waste_richies",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./app/assets/logo/Waste_Richies_Logo.jpeg",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./app/assets/logo/Waste_Richies_Logo.jpeg",
+      "resizeMode": "contain",
+      "backgroundColor": "#A8D5BA"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./app/assets/android-icon-foreground.png",
+        "backgroundImage": "./app/assets/android-icon-background.png",
+        "monochromeImage": "./app/assets/android-icon-monochrome.png",
+        "backgroundColor": "#A8D5BA"
+      },
+      "package": "com.anonymous.waste_richies"
+    },
+    "web": {
+      "favicon": "./app/assets/logo/Waste_Richies_Logo.jpeg"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./app/assets/logo/Waste_Richies_Logo.jpeg",
+          "backgroundColor": "#A8D5BA",
+          "imageWidth": 200
+        }
+      ],
+      "expo-router"
+    ]
+  }
+}
