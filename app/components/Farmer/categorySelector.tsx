@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: s(14),
-    fontWeight: 'bold',
+    fontWeight: '800',
     color: '#1A1A1A',
     marginBottom: 10,
   },
@@ -94,15 +94,15 @@ const styles = StyleSheet.create({
   },
 
   nameText: {
-    fontSize: s(11),
+    fontSize: s(12),
     fontWeight: '700',
     color: '#333',
     marginBottom: s(4),
   },
 
   priceText: {
-    fontSize: 10,
-    color: '#888',
+    fontSize: 12,
+    color: '#666',
   },
 
   selectedText: {

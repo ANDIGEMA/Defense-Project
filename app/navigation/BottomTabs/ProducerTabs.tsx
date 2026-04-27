@@ -4,25 +4,18 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 import CollectorHomeScreen from '../../screens/collector/CollectorHomeScreen';
 import LearnTopTabs from '../app/LearnTopTabs';
-import ShopHome from '../../screens/collector/shop/shopHome';
 import SettingsHome from '../../screens/settings/settingsHome';
 
-import {
-  ProducerScreenType,
-  sharedScreens,
-  TopTabsScreens,
-} from '../../types/route';
-
 import { colors, sizes } from '../../config/constants';
-import { NavigationContainer } from '@react-navigation/native';
 import { s } from 'react-native-size-matters';
 import ProducersHomeScreen from '../../screens/WasteProducer/ProducersHomeScreen';
+import { ProducerTabParamList } from '../../types/route';
+import ShopTopTabs from '../app/shopTopTabs';
 
-const Tab = createBottomTabNavigator<ProducerScreenType & sharedScreens & TopTabsScreens>();
+const Tab = createBottomTabNavigator<ProducerTabParamList>();
 
 export default function ProducerTabs() {
   return (
-    <NavigationContainer>
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
@@ -78,7 +71,7 @@ export default function ProducerTabs() {
 
       <Tab.Screen
         name="Shop"
-        component={ShopHome}
+        component={ShopTopTabs}
         options={{
           tabBarIcon: ({ color }) => (
             <Ionicons name="cart-outline" size={24} color={color} />
@@ -96,6 +89,5 @@ export default function ProducerTabs() {
         }}
       />
     </Tab.Navigator>
-    </NavigationContainer>
   );
 }

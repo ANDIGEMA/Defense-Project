@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     marginLeft: s(5),
   },
   inputContainer: {
-    minHeight: s(90),             // Taller box for descriptions
+    minHeight: s(150),             // Taller box for descriptions
     borderWidth: s(1),
     borderColor: '#E0E0E0',
     borderRadius: s(20),           // Slightly less rounded for a large box
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FDFDFD',
   },
   input: {
-    fontSize: s(14),
+    fontSize: s(15),
     color: '#1A1A1A',
   },
 });

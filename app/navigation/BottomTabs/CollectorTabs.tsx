@@ -1,28 +1,20 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { s } from 'react-native-size-matters';
 
+import { colors } from '../../config/constants';
 import CollectorHomeScreen from '../../screens/collector/CollectorHomeScreen';
 import LearnTopTabs from '../app/LearnTopTabs';
+import EcoHubTopTabs from '../app/EcoHubTopTabs';
 import SettingsHome from '../../screens/settings/settingsHome';
 
-import {
-  CollectorScreenType,
-  sharedScreens,
-  TopTabsScreens,
-} from '../../types/route';
+import { CollectorTabParamList } from '../../types/route';
 
-import { colors, sizes } from '../../config/constants';
-import { NavigationContainer } from '@react-navigation/native';
-import { s } from 'react-native-size-matters';
-import FertilizerShop from '../../screens/shared/shop/fertilizerShop';
-import EcoHubTopTabs from '../app/EcoHubTopTabs';
-
-const Tab = createBottomTabNavigator<CollectorScreenType & sharedScreens & TopTabsScreens>();
+const Tab = createBottomTabNavigator<CollectorTabParamList>();
 
 export default function CollectorTabs() {
   return (
-    <NavigationContainer>
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
@@ -30,10 +22,9 @@ export default function CollectorTabs() {
         tabBarActiveTintColor: colors.backgroundListing,
         tabBarInactiveTintColor: colors.backgroundMintLight,
 
-        // ✅ MAIN FIX (reduce height & spacing)
         tabBarStyle: {
           backgroundColor: colors.secondary,
-          height: 60, // reduce height
+          height: s(60),
           width: '95%',
           paddingHorizontal: s(20),
           marginHorizontal: s(10),
@@ -43,16 +34,16 @@ export default function CollectorTabs() {
         },
 
         tabBarItemStyle: {
-          paddingVertical: 1, // reduce item spacing
+          paddingVertical: 1,
         },
 
         tabBarLabelStyle: {
-          fontSize: 10, // smaller text
-          marginBottom: 2, // reduce gap between icon & label
+          fontSize: s(10),
+          marginBottom: s(2),
         },
 
         tabBarIconStyle: {
-          marginTop: 2, // bring icon closer to label
+          marginTop: s(2),
         },
       }}
     >
@@ -96,6 +87,5 @@ export default function CollectorTabs() {
         }}
       />
     </Tab.Navigator>
-    </NavigationContainer>
   );
 }

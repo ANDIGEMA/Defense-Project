@@ -11,10 +11,13 @@ import { strings, colors } from '../../config/constants';
 import OnboardingCard from '../../components/onboardingScreen/OnboardingCard';
 import OnboardingBackButton from '../../components/onboardingScreen/OnboardingBackButton';
 import OnboardingNextButton from '../../components/onboardingScreen/OnboardingNextButton';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { RootStackParamList } from '../../types/route';
+import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');
-
 const OnboardingScreen = () => {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
@@ -31,6 +34,8 @@ const OnboardingScreen = () => {
   const scrollToNext = () => {
     if (currentIndex < strings.onboarding.length - 1) {
       flatListRef.current?.scrollToIndex({ index: currentIndex + 1 });
+    } else {
+      navigation.navigate('Welcome');
     }
   };
 
@@ -83,14 +88,14 @@ const OnboardingScreen = () => {
 
         {/* Buttons */}
         <View style={styles.buttonContainer}>
-          <OnboardingBackButton 
-            onPress={scrollToBack} 
-            visible={currentIndex > 0} 
+          <OnboardingBackButton
+            onPress={scrollToBack}
+            visible={currentIndex > 0}
           />
 
-          <OnboardingNextButton 
-            onPress={scrollToNext} 
-            isLast={currentIndex === strings.onboarding.length - 1} 
+          <OnboardingNextButton
+            onPress={scrollToNext}
+            isLast={currentIndex === strings.onboarding.length - 1}
           />
         </View>
       </View>
@@ -101,23 +106,22 @@ const OnboardingScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5', 
+    backgroundColor: '#f5f5f5',
   },
   footerContainer: {
-    flex: 1,
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingBottom: 40,
+    paddingBottom: 75,
   },
   indicatorContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 15,
   },
   indicator: {
-    height: 8,
-    width: 8,
+    height: 12,
+    width: 10,
     borderRadius: 4,
     backgroundColor: '#E5E5E5',
     marginHorizontal: 4,

@@ -2,15 +2,19 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Buttons from '../AppButton';
-
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import { FarmerStackParamList } from '../../types/route';
+type NavProp = NativeStackNavigationProp<FarmerStackParamList>;
 export default function FarmerButtonGrid() {
+  const navigation = useNavigation<NavProp>();
   return (
     <View style={styles.gridContainer}>
       {/* Row 1 */}
       <View style={styles.row}>
         <Buttons
           title="Sell Products"
-          onPress={() => {}}
+          onPress={() => navigation.navigate('SellProducts')}
           backgroundColor="#007A3D"
           borderColor="transparent"
           borderWidth={0}
@@ -21,14 +25,14 @@ export default function FarmerButtonGrid() {
         />
 
         <Buttons
-          title="Request Pickup"
-          onPress={() => {}}
+          title="Board"
+          onPress={() => navigation.navigate('Board')}
           backgroundColor="transparent"
           borderColor="#007A3D"
           borderWidth={1}
           borderRadius={25}
           textColor="#007A3D"
-          iconName="v-card"
+          iconName="trophy"
           style={styles.button}
         />
       </View>
@@ -36,20 +40,20 @@ export default function FarmerButtonGrid() {
       {/* Row 2 */}
       <View style={styles.row}>
         <Buttons
-          title="Report"
-          onPress={() => {}}
+          title="EcoHub"
+          onPress={() => navigation.navigate('EcoHub')}
           backgroundColor="#D1E9DB"
           borderColor="transparent"
           borderWidth={0}
           borderRadius={25}
           textColor="#007A3D"
-          iconName="shopping-basket"
+          iconName="trophy"
           style={styles.button}
         />
 
         <Buttons
           title="View Sales"
-          onPress={() => {}}
+          onPress={() => navigation.navigate('seeAllListing')}
           backgroundColor="#007A3D"
           borderColor="transparent"
           borderWidth={0}

@@ -2,20 +2,16 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Buttons from '../AppButton';
-import { 
-  CollectorScreenType, 
-  sharedScreens, 
-  TopTabsScreens 
-} from '../../types/route';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
 
-// ✅ Combine ONLY your existing types
-type NavigationType = CollectorScreenType & sharedScreens & TopTabsScreens;
-type NavigationProp = NativeStackNavigationProp<NavigationType>;
+import { CollectorStackParamList } from '../../types/route';
+
+// Combine ONLY your existing types
+type NavProp = NativeStackNavigationProp<CollectorStackParamList>;
 
 export default function ButtonCard() {
-  const navigation = useNavigation<NavigationProp>();
+  const navigation = useNavigation<NavProp>();
 
   return (
     <View style={styles.container}>
@@ -24,7 +20,7 @@ export default function ButtonCard() {
       <View style={styles.row}>
         <Buttons
           title="History"
-          onPress={() => navigation.navigate('HistoryTopTabs')}
+          onPress={() => navigation.navigate('History')}
           backgroundColor="#00802b"
           borderColor="#004d1a"
           borderWidth={1}
@@ -68,14 +64,14 @@ export default function ButtonCard() {
       {/* Row 2 */}
       <View style={styles.row}>
         <Buttons
-          title="EcoHub"
-          onPress={() => navigation.navigate('EcoHubTopTabs')}
+          title="Board"
+          onPress={() => navigation.navigate('LeaderBoard')}
           backgroundColor="#00802b"
           borderColor="#00802b"
           borderWidth={1}
           borderRadius={25}
           textColor="white"
-          iconName="globe"
+          iconName="trophy"
           iconSize={18}
           iconSpacing={4}
           style={styles.buttonStyle}
@@ -83,7 +79,7 @@ export default function ButtonCard() {
 
         <Buttons
           title="Scan"
-          onPress={() => navigation.navigate('QRVerificationTabs')}
+          onPress={() => navigation.navigate('Scan')}
           backgroundColor="transparent"
           borderColor="#008a3d"
           borderWidth={1.5}

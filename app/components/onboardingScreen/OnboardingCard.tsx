@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, ImageSourcePropType, Dimensions } from 'react-native';
-
+import { colors } from '../../config/constants';
 const { width: screenWidth } = Dimensions.get('window');
 
 type Props = {
@@ -28,23 +28,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     backgroundColor: '#f5f5f5', 
+    marginTop: 20,
   },
   image: {
-    width: screenWidth * 0.9,
-    height: screenWidth * 0.9 * 1.0,
+    width: screenWidth * 0.85,
+    height: screenWidth * 1.0,
     resizeMode: 'cover',
-    borderRadius: 5,
+    borderRadius: 20,
   },
   title: {
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '700',
     textAlign: 'center',
     marginTop: 20,
+    color: colors.primary,
   },
   subtitle: {
     fontSize: 14,
+    fontWeight: '500',
     textAlign: 'center',
-    marginTop: 5,
-    color: 'black',
+    marginTop: 15,
+    color: colors.textMedium,
   },
 });

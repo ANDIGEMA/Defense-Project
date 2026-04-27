@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: s(1), // Ensures text input takes up remaining space
-    fontSize: s(12),
+    fontSize: s(14),
     color: '#1A1A1A',
   },
 });

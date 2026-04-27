@@ -35,7 +35,7 @@ export default function StatisticsCard() {
   useEffect(() => {
     fetchStatistics(activeTab);
   }, [activeTab]);
-
+ 
   return (
     <View>
       <Text style={styles.title}>All Time Statistics</Text>

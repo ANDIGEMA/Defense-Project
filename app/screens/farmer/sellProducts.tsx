@@ -1,58 +1,83 @@
-import { StyleSheet, Text, View, ScrollView } from 'react-native'
-import React from 'react'
-import { TopBar } from '../../components'
-import PictureUpload from '../../components/Farmer/pictureUpload'
-import CategorySelector from '../../components/Farmer/categorySelector'
-import ProductTitleInput from '../../components/Farmer/productTitleInput'
-import PriceCalculator from '../../components/Farmer/priceCalculator'
-import LocationInput from '../../components/Farmer/locationInput'
-import DescriptionInput from '../../components/Farmer/descriptionInput'
+import React from 'react';
+import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { TopBar } from '../../components';
+
+import PictureUpload from '../../components/Farmer/pictureUpload';
+import CategorySelector from '../../components/Farmer/categorySelector';
+import ProductTitleInput from '../../components/Farmer/productTitleInput';
+import PriceCalculator from '../../components/Farmer/priceCalculator';
+import LocationInput from '../../components/Farmer/locationInput';
+import DescriptionInput from '../../components/Farmer/descriptionInput';
+
+import { colors } from '../../config/constants';
+
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { FarmerStackParamList, FarmerTabParamList } from '../../types/route';
+import { useNavigation } from '@react-navigation/native';
+
+type NavProp = NativeStackNavigationProp<FarmerTabParamList>;
 
 export default function SellProducts() {
+  const navigation = useNavigation<NavProp>();
+
   return (
-    <View style={styles.mainWrapper}>
-      <TopBar title="Marketplace"/>
-      
-      {/* Arranged Text Section */}
+    <View style={styles.container}>
+      {/* HEADER */}
+      <TopBar
+        title="Marketplace"
+        onBackPress={() => navigation.goBack()}
+      />
+
+      {/* DESCRIPTION TEXT */}
       <View style={styles.textContainer}>
         <Text style={styles.text}>
           List your products for recyclers to purchase. You can sell on this marketplace.
         </Text>
       </View>
 
-      <ScrollView 
+      {/* FORM CONTENT */}
+      <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
-        <CategorySelector/>
-        <PictureUpload/>
-        <ProductTitleInput/>
-        <PriceCalculator/>
-        <LocationInput/>
-        <DescriptionInput/>
-        
-        <View style={{ height: 150 }} />
+        <CategorySelector />
+        <PictureUpload />
+        <ProductTitleInput />
+        <PriceCalculator />
+        <LocationInput />
+        <DescriptionInput />
+
+        {/* Bottom spacing */}
+        <View style={styles.bottomSpace} />
       </ScrollView>
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
-  mainWrapper: {
-    backgroundColor: '#fff',
+  container: {
+    flex: 1, // ✅ important for full screen
+    backgroundColor: colors.background,
   },
+
   textContainer: {
-    paddingLeft: 20,
-    paddingVertical: 12, // Provides consistent spacing below the TopBar
-    marginBottom: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 16,
   },
+
   text: {
     fontSize: 14,
-    color: '#333',
-    lineHeight: 20, // Better readability for the two lines of text
-    textAlign: 'left',
+    fontWeight: '600',
+    color: colors.textMedium,
+    lineHeight: 20,
   },
+
   scrollContent: {
-    paddingBottom: 20, 
-  }
-})
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+  },
+
+  bottomSpace: {
+    height: 120,
+  },
+});

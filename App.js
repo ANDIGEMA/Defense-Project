@@ -17,6 +17,11 @@ import LeaderBoardScreen from './app/screens/shared/LeadBoard/LeaderboardScreen'
 import LeaderBoard from './app/screens/shared/LeadBoard/leaderBoard';
 import CollectorHomeScreen from './app/screens/collector/CollectorHomeScreen';
 import CollectorTabs from './app/navigation/BottomTabs/CollectorTabs';
+import Farmer from './app/screens/farmer/farmer';
+import RecyclerScreen from './app/screens/recycler/recyclerScreen';
+import ProducersHomeScreen from './app/screens/WasteProducer/ProducersHomeScreen';
+import RootNavigator from './app/navigation/RootNavigator';
+import Subscription from './app/screens/shared/Subscription/subscription';
 
 
 
@@ -37,7 +42,8 @@ export default function App() {
      <SafeAreaProvider>
        <SafeAreaView style={{ flex: 1 }}>
          {/* <CollectorHomeScreen/> */}
-         <CollectorHomeScreen/>
+         <RootNavigator/>
+         {/* <CollectorHomeScreen/> */}
          {/* <SignUp/> */}
        </SafeAreaView>
      </SafeAreaProvider>

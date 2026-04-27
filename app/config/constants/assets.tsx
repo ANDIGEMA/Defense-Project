@@ -24,4 +24,9 @@ export const images = {
   electronics: require('../../assets/images/WasteCategories/electronics.jpg'),
   papers: require('../../assets/images/WasteCategories/papers.jpg'),
   plastics: require('../../assets/images/WasteCategories/plastics.jpg'),
+
+  // Subscription
+  leaves: require('../../assets/images/Subscription/Leaves.jpg'),
+  sky: require('../../assets/images/Subscription/Sky (1).jpg'),
+  tree: require('../../assets/images/Subscription/Tree.jpg'),
 } as const;

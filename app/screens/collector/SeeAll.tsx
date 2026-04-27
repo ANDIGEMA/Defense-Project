@@ -1,85 +1,92 @@
 import React from 'react';
-import { View, Text, FlatList, Image, StyleSheet, Dimensions } from 'react-native';
-import { sizes, strings } from '../../config/constants';
-
-const ITEM_HEIGHT = 200; // Increased slightly for better text fit
-const ITEM_WIDTH = 150; 
+import { View, Text, FlatList, StyleSheet, StatusBar } from 'react-native';
+import { colors, sizes, strings } from '../../config/constants';
+import { SeeAllCard } from '../../components/collector';
 
 export default function SeeAll() {
   
-  // Render subcategory card (The individual items like "Leftover cooked food")
-  const renderSubCategory = ({ item }: any) => (
-    <View style={styles.subCategoryCard}>
-      <View style={styles.imageContainer}>
-        <Image source={item.image} style={styles.subCategoryImage} />
-      </View>
-      <Text style={styles.subCategoryText} numberOfLines={3}>
-        {item.name}
-      </Text>
-    </View>
-  );
-
-  // Render main category (The "Household & Market Waste" section)
+  // Render main category
   const renderCategory = ({ item }: any) => (
-    <View style={styles.categoryContainer}>
-      <Text style={styles.categoryTitle}>{item.title}</Text>
+    <View style={styles.categorySection}>
+      <View style={styles.sectionHeader}>
+        <View style={styles.headerDecoration} />
+        <View>
+          <Text style={styles.categoryTitle}>{item.title}</Text>
+          <Text style={styles.categorySubtitle}>{item.subCategories.length} Types available</Text>
+        </View>
+      </View>
+      
       <FlatList
         data={item.subCategories}
         horizontal
         keyExtractor={(subItem) => subItem.id}
-        renderItem={renderSubCategory}
+        renderItem={({ item: subItem }) => (
+          <SeeAllCard 
+            title={item.title} 
+            image={subItem.image} 
+            name={subItem.name} 
+          />
+        )}
         showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.horizontalListPadding}
       />
     </View>
   );
 
   return (
-    <FlatList
-      data={strings.wasteData}
-      keyExtractor={(item) => item.id}
-      renderItem={renderCategory}
-      contentContainerStyle={{ padding: 16 }}
-      showsVerticalScrollIndicator={false}
-    />
+    <View style={styles.safeArea}>
+      <FlatList
+        data={strings.wasteData}
+        keyExtractor={(item) => item.id}
+        renderItem={renderCategory}
+        contentContainerStyle={styles.verticalListPadding}
+        showsVerticalScrollIndicator={false}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  categoryContainer: {
-    marginBottom: 10,
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background, // Soft mint background
+  },
+  verticalListPadding: {
+    paddingTop: 12,
+    paddingBottom: 20,
+  },
+  categorySection: {
+    marginBottom: 16,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    marginBottom: 8,
+  },
+  headerDecoration: {
+    width: 5,
+    height: 35,
+    backgroundColor: colors.primary,
+    borderRadius: 3,
+    marginRight: 12,
   },
   categoryTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#000',
-    marginBottom: 12,
+    fontSize: sizes.medium,
+    fontWeight: '800',
+    color: colors.text,
+    letterSpacing: 0.5,
   },
-  subCategoryCard: {
-    width: ITEM_WIDTH,
-    marginRight: 15,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: '#76BA1B',
-    backgroundColor: '#fff',
-    overflow: 'hidden', // Ensures image follows card radius
-    alignItems: 'center',
-    justifyContent: 'flex-start',
+  categorySubtitle: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: colors.textGray,
+    textTransform: 'uppercase',
+    marginTop: 2,
   },
-  imageContainer: {
-    width: '100%',
-    height: 130,// Slightly taller
-  },
-  subCategoryImage: {
-    width: '100%',
-    height: '100%',
-    resizeMode: 'cover',
-  },
-  subCategoryText: {
-    fontSize: 12,
-    fontWeight: '400',
-    textAlign: 'center',
-    color: '#000',
-    lineHeight: 18,
-    padding: 10, // Re-adding padding for the text specifically
+  horizontalListPadding: {
+    paddingLeft: 20,
+    paddingRight: 5,
+    paddingBottom: 10, // For shadow visibility
   },
 });

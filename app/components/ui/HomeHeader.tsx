@@ -4,18 +4,42 @@ import {
   Text,
   View,
   Image,
+  TouchableOpacity,
 } from 'react-native';
 import { images, sizes } from '../../config/constants';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import {
+  CollectorStackParamList,
+  CollectorTabParamList,
+  FarmerStackParamList,
+  ProducerStackParamList,
+  RecyclerStackParamList,
+} from '../../types/route';
+
+// Combine ONLY your existing types
+type NavProp =
+  NativeStackNavigationProp<
+    RecyclerStackParamList &
+      ProducerStackParamList &
+      CollectorStackParamList &
+      FarmerStackParamList
+  >;
+
 export default function HomeHeader() {
+  const navigation = useNavigation<NavProp>();
+
+  const handleNotificationPress = () => {
+    navigation.navigate('Notifications');
+  };
+
   return (
     <View style={styles.container}>
+      {/* LEFT SIDE: Profile */}
       <View style={styles.imageText}>
-        <Image
-          source={images.person}
-          style={styles.image}
-        />
+        <Image source={images.person} style={styles.image} />
 
         <View>
           <Text style={styles.greeting}>Hello, Andigema</Text>
@@ -23,14 +47,14 @@ export default function HomeHeader() {
         </View>
       </View>
 
-      <View style={styles.iconContainer}>
-        <Ionicons
-          name="notifications-outline"
-          size={22}
-          color="black"
-          onPress={()=>console.log("My Account")}
-        />
-      </View>
+      {/* RIGHT SIDE: Notification */}
+      <TouchableOpacity
+        style={styles.iconContainer}
+        onPress={handleNotificationPress}
+        activeOpacity={0.7}
+      >
+        <Ionicons name="notifications-outline" size={22} color="black" />
+      </TouchableOpacity>
     </View>
   );
 }

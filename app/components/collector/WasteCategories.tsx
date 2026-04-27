@@ -9,6 +9,9 @@ import {
 } from 'react-native';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import { images, sizes } from '../../config/constants'; // Import your centralized images
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { CollectorStackParamList } from '../../types/route';
+import { useNavigation } from '@react-navigation/native';
 
 // TypeScript interface for category data
 interface WasteCategory {
@@ -26,6 +29,7 @@ const WASTE_DATA: WasteCategory[] = [
   { id: '5', name: 'Electronics', image: images.electronics },
 ];
 
+type NavProp = NativeStackNavigationProp<CollectorStackParamList>;
 export default function WasteCategories() {
   const renderCategory = ({ item }: { item: WasteCategory }) => (
     <TouchableOpacity style={styles.itemContainer} activeOpacity={0.7}>
@@ -36,13 +40,15 @@ export default function WasteCategories() {
     </TouchableOpacity>
   );
 
+  const navigation = useNavigation<NavProp>();
+
   return (
     <View style={styles.sectionContainer}>
       {/* Header Row with "see all" */}
       <View style={styles.headerRow}>
         <Text style={styles.title}>Waste Categories</Text>
-        <TouchableOpacity>
-          <Text style={styles.seeAllText}>see all</Text>
+        <TouchableOpacity onPress={() => navigation.navigate('SeeAll')}>
+          <Text style={styles.seeAllText} >see all</Text>
         </TouchableOpacity>
       </View>
 

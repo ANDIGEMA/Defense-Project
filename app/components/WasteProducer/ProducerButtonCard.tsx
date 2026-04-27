@@ -2,18 +2,25 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Buttons from '../AppButton';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useNavigation } from '@react-navigation/native';
+import { ProducerStackParamList } from '../../types/route';
+
+type NavProp = NativeStackNavigationProp<ProducerStackParamList>;
 
 export default function ProducerButtonCard() {
+  const navigation = useNavigation<NavProp>();
+
   return (
     <View style={styles.container}>
       {/* Row 1 */}
       <View style={styles.row}>
         <Buttons
           title="History"
-          onPress={() => console.log('History')}
+          onPress={() => navigation.navigate('History')}
           backgroundColor="#00802b" // Dark green
           borderColor="#004d1a"
-          borderWidth={1}
+          borderWidth={0}
           borderRadius={25}
           textColor="white"
           iconName="back-in-time"
@@ -22,28 +29,28 @@ export default function ProducerButtonCard() {
         />
         <Buttons
           title="Join Us"
-          onPress={() => console.log('Join Us')}
+          onPress={() => navigation.navigate('JoinUs')}
           backgroundColor="transparent"
           borderColor="#008a3d" // Outline green
           borderWidth={1.5}
           borderRadius={25}
           textColor="#004d1a"
-          iconName="users"
+          iconName="users" // changed from camera since it's Join Us now
           iconSize={18}
           iconSpacing={6}
           style={styles.buttonStyle}
         />
         <Buttons
-          title="Pick Up"
-          onPress={() => console.log('Pick Up')}
+          title="Board"
+          onPress={() => navigation.navigate('Board')}
           backgroundColor="#98d1b3" // Light mint green
           borderColor="#98d1b3"
           borderWidth={1}
           borderRadius={25}
           textColor="#004d1a"
-          iconName="direction"
+          iconName="trophy"
           iconSize={18}
-          iconSpacing={2}
+          iconSpacing={3}
           style={styles.buttonStyle}
         />
       </View>
@@ -52,10 +59,10 @@ export default function ProducerButtonCard() {
       <View style={styles.row}>
         <Buttons
           title="EcoHub"
-          onPress={() => console.log('EcoHub')}
+          onPress={() => navigation.navigate('EcoHub')}
           backgroundColor="#00802b" // Mid green
           borderColor="#00802b"
-          borderWidth={1}
+          borderWidth={0}
           borderRadius={25}
           textColor="white"
           iconName="book"
@@ -65,10 +72,10 @@ export default function ProducerButtonCard() {
         />
         <Buttons
           title="Schedule"
-          onPress={() => console.log('Map')}
+          onPress={() => navigation.navigate('Schedule')}
           backgroundColor="transparent"
           borderColor="#008a3d" // Outline green
-          borderWidth={1.5}
+          borderWidth={1.3}
           borderRadius={25}
           textColor="#004d1a"
           iconName="location-pin"
@@ -78,10 +85,10 @@ export default function ProducerButtonCard() {
         />
         <Buttons
           title="Report"
-          onPress={() => console.log('Report')}
+          onPress={() => navigation.navigate('Report')}
           backgroundColor="#b9e4ce" // Lightest green
           borderColor="#b9e4ce"
-          borderWidth={1}
+          borderWidth={0}
           borderRadius={25}
           textColor="#004d1a"
           iconName="bookmark"

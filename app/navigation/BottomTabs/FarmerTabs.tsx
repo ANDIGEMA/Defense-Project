@@ -11,7 +11,6 @@ import {
 } from '../../types/route';
 
 import { colors, sizes } from '../../config/constants';
-import { NavigationContainer } from '@react-navigation/native';
 import { s } from 'react-native-size-matters';
 import Farmer from '../../screens/farmer/farmer';
 import ShopTopTabs from '../app/shopTopTabs';
@@ -20,7 +19,6 @@ const Tab = createBottomTabNavigator<FarmerScreenType & sharedScreens & TopTabsS
 
 export default function FarmerTabs() {
   return (
-    <NavigationContainer>
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
@@ -94,6 +92,5 @@ export default function FarmerTabs() {
         }}
       />
     </Tab.Navigator>
-    </NavigationContainer>
   );
 }

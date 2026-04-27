@@ -24,46 +24,46 @@ export default function PictureUpload() {
 
 const styles = StyleSheet.create({
   wrapper: {
-    paddingVertical: s(10),
-    paddingHorizontal: s(15),
+    paddingVertical: s(12),
+    paddingHorizontal: s(20),
     backgroundColor: '#fff',
   },
   title: {
-    fontSize: s(14), // Reduced
-    fontWeight: 'bold',
-    color: '#4A3F52',
-    marginBottom: s(8),
+    fontSize: s(14), 
+    fontWeight: '800',
+    color: '#1A1A1A',
+    marginBottom: s(12),
   },
   container: {
     flexDirection: 'row',
-    gap: 10,
+    gap: 15,
   },
   uploadBox: {
-    width: s(92),  // Reduced width
-    height: s(90), // Reduced height
-    borderRadius: s(12), // Smoothed for smaller size
-    borderWidth: s(1),
-    borderColor: '#C0C0C0',
+    width: s(105),  
+    height: s(105), 
+    borderRadius: s(18),
+    borderWidth: s(1.5),
+    borderColor: '#D0D0D0',
     borderStyle: 'dashed',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F9F9F9',
+    backgroundColor: '#FBFCFB',
   },
   placeholderBox: {
-    width: s(92),  // Reduced width
-    height: s(90), // Reduced height
-    borderRadius: s(12),
-    borderWidth: s(1),
-    borderColor: '#C0C0C0',
+    width: s(105), 
+    height: s(105), 
+    borderRadius: s(18),
+    borderWidth: s(1.5),
+    borderColor: '#D0D0D0',
     borderStyle: 'dashed',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F9F9F9',
+    backgroundColor: '#FBFCFB',
   },
   uploadText: {
-    marginTop: s(2),
-    fontSize: s(10), // Scaled down to match
-    color: '#8E8E8E',
-    fontWeight: '500',
+    marginTop: s(4),
+    fontSize: s(11), 
+    color: '#777',
+    fontWeight: '700',
   },
 });

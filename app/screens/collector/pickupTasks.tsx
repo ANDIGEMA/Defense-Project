@@ -6,12 +6,15 @@ import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Buttons from '../../components/AppButton';
 import PickupCard from '../../components/collector/PickupCard';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 
 export default function PickupTasks() {
+  const navigation = useNavigation();
   return (
     <View>
-    <TopBar title="Available pickups" />
+    <TopBar title="Available pickups" onBackPress={() => navigation.goBack()}/>
     <Text style={styles.text}>Accept pickup to start earning. You'll receive 80% of the pickup fee.</Text> 
     <ScrollView style={styles.container}>
        <View style={styles.card}>
@@ -67,7 +70,7 @@ export default function PickupTasks() {
 const styles = StyleSheet.create({
     container:{
       paddingHorizontal: 20,
-      marginBottom: 300,
+      marginBottom: 150,
     },
     text:{
       fontSize: 12,

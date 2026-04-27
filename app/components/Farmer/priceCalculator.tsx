@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: s(14),
-    fontWeight: '600',
+    fontWeight: '800',
     color: '#4A3F52',
     marginBottom: 8,
   },
@@ -100,17 +100,17 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   cardTitle: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#5D8B6D',
-    fontWeight: '500',
+    fontWeight: '600',
   },
   priceValue: {
-    fontSize: 14,
-    fontWeight: 'bold',
+    fontSize: 16,
+    fontWeight: '800',
     color: '#2D6A4F',
   },
   feeText: {
-    fontSize: 10,
+    fontSize: 12,
     color: '#5D8B6D',
     opacity: 0.8,
   },

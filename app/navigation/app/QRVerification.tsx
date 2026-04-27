@@ -1,14 +1,16 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { QRVerificationTopTabs } from '../../types/route';
+
+import { QRTopTabsParamList } from '../../types/route';
+
 import ScanQRCode from '../../screens/shared/QRVerification/ScanQRCode';
 import GenerateQRCode from '../../screens/shared/QRVerification/GenerateQRCode';
 
+// ✅ Correct type
+const Tab = createMaterialTopTabNavigator<QRTopTabsParamList>();
 
-const Tab = createMaterialTopTabNavigator<QRVerificationTopTabs>();
-
-export default function QRVerification() {
+export default function QRVerificationTabs() {
   return (
     <Tab.Navigator
       screenOptions={{

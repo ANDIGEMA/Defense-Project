@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FDFDFD',
   },
   input: {
-    fontSize: 14,
+    fontSize: 15,
     color: '#1A1A1A',
   },
 });

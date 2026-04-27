@@ -6,7 +6,7 @@ import WasteCategories from '../../components/collector/WasteCategories';
 import PickupRequestCard from '../../components/collector/PickupRequestCard';
 import FarmerImpactCard from '../../components/Farmer/FarmerImpactCard';
 import FarmerButtonGrid from '../../components/Farmer/FarmerButtonCard';
-import MyListings from '../../components/Farmer/MyListings';
+import { MyListings } from '../../components';
 
 export default function Farmer() {
   return (

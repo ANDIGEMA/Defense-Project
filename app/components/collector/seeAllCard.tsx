@@ -1,64 +1,94 @@
 import React from 'react';
-import { StyleSheet, Text, View, Image, ImageSourcePropType } from 'react-native';
-import { sizes } from '../../config/constants';
+import { StyleSheet, Text, View, Image, ImageSourcePropType, TouchableOpacity } from 'react-native';
+import { colors, sizes } from '../../config/constants';
 
 interface SeeAllCardProps {
-  title: string;
+  title?: string;
   image: ImageSourcePropType;
   name: string;
+  onPress?: () => void;
 }
 
-export default function SeeAllCard({ title, image, name }: SeeAllCardProps) {
+export default function SeeAllCard({ title, image, name, onPress }: SeeAllCardProps) {
   return (
-    <View style={styles.container}>
+    <TouchableOpacity 
+      activeOpacity={0.9} 
+      onPress={onPress} 
+      style={styles.container}
+    >
       <View style={styles.card}>
-        <Image source={image} style={styles.image} />
-        <View style={styles.textContainer}>
-          <Text style={styles.title} numberOfLines={1}>{title}</Text>
-          <Text style={styles.name} numberOfLines={1}>{name}</Text>
+        <View style={styles.imageWrapper}>
+          <Image source={image} style={styles.image} />
+        </View>
+        <View style={styles.contentArea}>
+          <Text style={styles.nameText} numberOfLines={4}>{name}</Text>
+          <View style={styles.footer}>
+            <View style={styles.dot} />
+            <Text style={styles.typeText}>{title || 'Waste'}</Text>
+          </View>
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 20,
-    width: 160,
+    marginBottom: 2,
+    width: 155,
+    marginRight: 15,
   },
   card: {
     width: '100%',
-    height: 180,
-    borderRadius: 12,
-    backgroundColor: '#fff',
+    height: 210,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
     elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
+    shadowColor: colors.shadow,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
     overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: colors.borderMuted,
+  },
+  imageWrapper: {
+    width: '100%',
+    height: 135, // Slightly taller since badge is removed
+    backgroundColor: colors.backgroundMuted,
   },
   image: {
     width: '100%',
-    height: 120,
+    height: '100%',
     resizeMode: 'cover',
   },
-  textContainer: {
-    padding: 8,
-    alignItems: 'center',
+  contentArea: {
+    padding: 12,
+    flex: 1,
+    justifyContent: 'space-between',
   },
-  title: {
-    fontSize: 10,
-    fontWeight: 'bold',
-    color: '#666',
-    textAlign: 'center',
-  },
-  name: {
+  nameText: {
     fontSize: sizes.small,
+    fontWeight: '700',
+    color: colors.text,
+    lineHeight: 16,
+  },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#76BA1B',
+    marginRight: 6,
+  },
+  typeText: {
+    fontSize: 10,
     fontWeight: '600',
-    color: '#333',
-    marginTop: 2,
-    textAlign: 'center',
+    color: colors.textGray,
+    textTransform: 'uppercase',
   },
 });

@@ -5,23 +5,18 @@ import LearnTopTabs from '../app/LearnTopTabs';
 import ShopHome from '../../screens/collector/shop/shopHome';
 import SettingsHome from '../../screens/settings/settingsHome';
 
-import {
-  RecyclerScreenType,
-  sharedScreens,
-  TopTabsScreens,
-} from '../../types/route';
+
 
 import { colors, sizes } from '../../config/constants';
-import { NavigationContainer } from '@react-navigation/native';
 import { s } from 'react-native-size-matters';
 import RecyclerScreen from '../../screens/recycler/recyclerScreen';
 import ShopTopTabs from '../app/shopTopTabs';
+import { RecyclerTabParamList } from '../../types/route';
 
-const Tab = createBottomTabNavigator<RecyclerScreenType & sharedScreens & TopTabsScreens>();
+const Tab = createBottomTabNavigator<RecyclerTabParamList>();
 
 export default function RecyclerTabs() {
   return (
-    <NavigationContainer>
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
@@ -95,6 +90,5 @@ export default function RecyclerTabs() {
         }}
       />
     </Tab.Navigator>
-    </NavigationContainer>
   );
 }

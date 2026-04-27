@@ -1,52 +1,61 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Role, BottomTabs, RootStackParamList } from '../types/route';
+
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import CollectorTabs from './BottomTabs/CollectorTabs';
-import ProducerTabs from './BottomTabs/ProducerTabs';
-import FarmerTabs from './BottomTabs/FarmerTabs';
-import RecyclerTabs from './BottomTabs/RecyclerTabs';
+import CollectorStack from './Role/collectorStack';
+import ProducerStack from './Role/producerStack';
+import FarmerStack from './Role/farmerStack';
+import RecyclerStack from './Role/recyclerStack';
+import { RootStackParamList, MainStackParamList } from '../types/route';
 
 
+import { colors } from '../config/constants';
 
-const Stack = createNativeStackNavigator<BottomTabs>();
+// ✅ Correct stack type
+const Stack = createNativeStackNavigator<MainStackParamList>();
 
-// ✅ Proper typing using RootStack
+// ✅ Proper typing
 type Props = NativeStackScreenProps<RootStackParamList, 'Main'>;
 
 export default function MainStackNavigator({ route }: Props) {
   const { role } = route.params;
 
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator 
+      screenOptions={{ 
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.background }
+      }}
+    >
 
       {role === 'Collector' && (
         <Stack.Screen
-          name="CollectorTabs"
-          component={CollectorTabs}
+          name="Collector"
+          component={CollectorStack}
         />
       )}
 
       {role === 'Producer' && (
         <Stack.Screen
-          name="ProducerTabs"
-          component={ProducerTabs}
+          name="Producer"
+          component={ProducerStack}
         />
       )}
 
       {role === 'Farmer' && (
         <Stack.Screen
-          name="FarmerTabs"
-          component={FarmerTabs}
+          name="Farmer"
+          component={FarmerStack}
         />
       )}
 
       {role === 'Recycler' && (
         <Stack.Screen
-          name="RecyclerTabs"
-          component={RecyclerTabs}
+          name="Recycler"
+          component={RecyclerStack}
         />
       )}
+
     </Stack.Navigator>
   );
 }

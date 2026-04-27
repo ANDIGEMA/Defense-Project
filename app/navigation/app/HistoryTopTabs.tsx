@@ -1,13 +1,14 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { HistoryTopTabsScreen } from '../../types/route';
+
 import Cancelled from '../../screens/shared/History/Cancelled';
 import Completed from '../../screens/shared/History/Completed';
 import Pending from '../../screens/shared/History/Pending';
+import { HistoryTopTabsParamList } from '../../types/route';
 
 
-const Tab = createMaterialTopTabNavigator<HistoryTopTabsScreen>();
+const Tab = createMaterialTopTabNavigator<HistoryTopTabsParamList>();
 
 export default function HistoryTopTabs() {
   return (
